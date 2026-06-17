@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Photo Gallery - Archival Scrapbook</title>
+    <style>
+        body {
+            background-color: #fff0f3; 
+            background-image: radial-gradient(#ffccd5 2px, transparent 2px),
+                              linear-gradient(rgba(255, 182, 193, 0.15) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(255, 182, 193, 0.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0; 
+            padding: 20px; 
+            color: #2b171d;
+        }
+        
+        .ownership { 
+            text-align: center; 
+            font-size: 11px; 
+            letter-spacing: 2px;
+            color: white; 
+            background: #616e2a; 
+            padding: 8px; 
+            margin-bottom: 25px;
+            border: 2px dashed #ffffff;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container { 
+            text-align: center; 
+            margin-bottom: 30px; 
+        }
+        
+        .nav-btn {
+            background-color: #ffffff; 
+            color: #2b171d; 
+            padding: 10px 18px; 
+            margin: 5px;
+            display: inline-block; 
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 13px;
+            border: 2px solid #3e1b24;
+            box-shadow: 3px 3px 0px #3e1b24;
+            transition: 0.2s;
+        }
+        .nav-btn:hover {
+            background-color: #ffccd5;
+            transform: translateY(-2px);
+        }
+
+        .paper-sheet {
+            background-color: #ffffff; 
+            border: 3px solid #3e1b24;
+            outline: 10px solid #fffdf0; 
+            padding: 40px 30px;
+            margin: 20px auto; 
+            max-width: 950px; 
+            box-shadow: 0px 12px 25px rgba(0,0,0,0.08);
+        }
+
+        .gallery-section-box {
+            background: #fffdf5; 
+            border: 2px dashed #ff94a4;
+            padding: 35px 25px; 
+            margin: 35px 0;
+            position: relative;
+        }
+
+        .washi-tape-title {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: #fff3b0; 
+            padding: 5px 15px;
+            border-left: 3px dashed #ff94a4;
+            border-right: 3px dashed #ff94a4;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 1px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .grid-layout {
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 25px; 
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .polaroid {
+            background: #ffffff; 
+            border: 1px solid #e0e0e0; 
+            padding: 12px 12px 24px 12px;
+            width: 250px; /* Lebar bingkai dikurangkan sedikit */
+            text-align: center; 
+            box-shadow: 5px 8px 15px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: floatAnimation 4s ease-in-out infinite;
+        }
+        
+        .polaroid:nth-child(even) { transform: rotate(1.5deg); animation-delay: 0.5s; }
+        .polaroid:nth-child(odd) { transform: rotate(-1.5deg); animation-delay: 0s; }
+        .polaroid:nth-child(3n) { animation-delay: 1s; }
+        
+      
+        .polaroid:hover {
+            animation-play-state: paused;
+            transform: scale(1.08) rotate(0deg) !important;
+            box-shadow: 0px 12px 24px rgba(255, 148, 164, 0.4);
+            border-color: #ff94a4;
+            z-index: 10;
+        }
+
+        .polaroid img { 
+            width: 226px;     
+            height: 280px;     
+            object-fit: cover;  
+            border: 1px solid #f0f0f0;
+        }
+
+        .polaroid-caption {
+            font-size: 11px;
+            color: #616e2a;
+            margin-top: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        @keyframes floatAnimation {
+            0% { transform: translateY(0px) rotate(1.5deg); }
+            50% { transform: translateY(-8px) rotate(-1deg); }
+            100% { transform: translateY(0px) rotate(1.5deg); }
+        }
+
+        .polaroid:nth-child(odd) {
+            animation: floatAnimationOdd 4.5s ease-in-out infinite;
+        }
+        @keyframes floatAnimationOdd {
+            0% { transform: translateY(0px) rotate(-1.5deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(-1.5deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ownership">IMD318 Individual Project - made by Marllis</div>
+
+    <div class="nav-container">
+        <a href="index.html" class="nav-btn">HOME</a>
+        <a href="biodata.html" class="nav-btn">BIODATA</a>
+        <a href="experience.html" class="nav-btn">EXPERIENCE</a>
+        <a href="education.html" class="nav-btn">EDUCATION</a>
+        <a href="family.html" class="nav-btn">FAMILY</a>
+        <a href="gallery.html" class="nav-btn" style="background-color: #ff94a4; color: white; border-color: #ff94a4;">GALLERY</a>
+        <a href="contact.html" class="nav-btn">MY CONTACT</a>
+    </div>
+   <div style="text-align:center; margin-bottom:15px;">
+        <span style="background:white; padding:5px 10px; border:1px solid #3e1b24; font-size:12px;">
+            🎵 AUDIO TAPE: [Kita Usahakan Rumah Itu | Sal Priadi]
+        </span><br>
+        <br>
+        <audio controls autoplay loop style="margin-top:5px;">
+            <source src="C:\Users\user\OneDrive\Desktop\imd318-website\audio\gallerysong.mp3" type="audio/mpeg">
+        </audio>
+    <div class="paper-sheet">
+        
+        <div style="text-align: center; margin-bottom: 20px;">
+            <span style="font-size: 12px; color: #ff94a4;">✦ ━━━━━━ 🎞️ ━━━━━━ ✦</span>
+            <h2 style="margin: 5px 0; font-size: 24px; letter-spacing: 1px;">THE ARCHIVAL GALLERY</h2>
+            <p style="margin: 0; font-size: 13px; font-style: italic; color: #666;">"A visual collection of moments frozen in time."</p>
+        </div>
+
+        <div class="gallery-section-box">
+            <div class="washi-tape-title"> MY SCRAPBOOK MEMORIES</div>
+            <div class="grid-layout">
+                <div class="polaroid"><img src="C:\Users\user\OneDrive\Desktop\imd318-website\images\gallery1.jpg" alt="1"><div class="polaroid-caption"> MOMENT_01</div></div>
+                <div class="polaroid"><img src="C:\Users\user\OneDrive\Desktop\imd318-website\images\gallery2.jpg" alt="2"><div class="polaroid-caption"> MOMENT_02</div></div>
+                <div class="polaroid"><img src="C:\Users\user\OneDrive\Desktop\imd318-website\images\gallery3.jpg" alt="3"><div class="polaroid-caption"> MOMENT_03</div></div>
+                <div class="polaroid"><img src="C:\Users\user\OneDrive\Desktop\imd318-website\images\gallery4.jpg" alt="4"><div class="polaroid-caption"> MOMENT_04</div></div>
+                <div class="polaroid"><img src="C:\Users\user\OneDrive\Desktop\imd318-website\images\gallery5.jpg" alt="5"><div class="polaroid-caption"> MOMENT_05</div></div>
+                <div class="polaroid"><img src="C:\Users\user\OneDrive\Desktop\imd318-website\images\gallery6.jpg" alt="6"><div class="polaroid-caption"> MOMENT_06</div></div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; font-size: 11px; color: #aaa;">
+
+    </div>
+
+</body>
+</html>
